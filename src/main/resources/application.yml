@@ -1,0 +1,20 @@
+server:
+  port: 0 # 사용 가능한 랜덤 포트를 찾아서 서버를 실행 (Producer 서버와의 포트 충돌을 방지)
+
+spring:
+  kafka:
+    # Kafka 브로커 주소 (클라이언트가 최초로 연결할 브로커 목록)
+    # 실제 운영에서는 여러 브로커를 콤마로 구분하여 설정 가능
+    bootstrap-servers: 52.79.47.232:9092
+    consumer:
+      # Kafka 브로커로부터 수신한 key(byte[])를 String으로 변환하는 역직렬화 클래스
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # Kafka 프로토콜/저장 형식은 기본적으로 key/value를 byte[]로 취급
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+      # 컨슈머 그룹이 없으면, 직접 생성해서 메시지를 처음부터 읽음. (like --from-beginning)
+      # 있으면, 해당 컨슈머 그룹이 읽었던 메시지부터 읽음.
+      auto-offset-reset: earliest
+      # 이 옵션을 주지 않으면 컨슈머 그룹을 직접 생성해서 메시지를 읽을 때,
+      # 기존에 쌓여있던 메시지를 읽지 않고 컨슈머 그룹이 생성된 이후에 들어온 메시지부터 읽어버린다.
+      # 그럼 컨슈머 그룹이 생성되기 전에 쌓여있던 메시지들이 처리되지 않고 누락돼버린다.
