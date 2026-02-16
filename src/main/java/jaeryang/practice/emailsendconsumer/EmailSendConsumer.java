@@ -9,7 +9,10 @@ import org.springframework.stereotype.Service;
 @Service
 public class EmailSendConsumer {
 
-	@KafkaListener(topics = "email.send", groupId = "email-send-group")
+	@KafkaListener(topics = "email.send"
+		, groupId = "email-send-group",
+		concurrency = "3" // 병렬로 3개의 스레드가 메시지를 처리하도록 설정
+	)
 	@RetryableTopic(
 		//총 시도 횟수 (최초 시도 1회 + 재시도 4회)
 		attempts = "5",
