@@ -5,7 +5,10 @@ spring:
   kafka:
     # Kafka 브로커 주소 (클라이언트가 최초로 연결할 브로커 목록)
     # 실제 운영에서는 여러 브로커를 콤마로 구분하여 설정 가능
-    bootstrap-servers: 52.79.47.232:9092
+    bootstrap-servers:
+      - 52.79.47.232:9092
+      - 52.79.47.232:19092
+      - 52.79.47.232:29092
     consumer:
       # Kafka 브로커로부터 수신한 key(byte[])를 String으로 변환하는 역직렬화 클래스
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
